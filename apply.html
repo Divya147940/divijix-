@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Position | DJT Technology Careers</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="background: #f8f9fa;">
+
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo.png" alt="DJT Technology Logo" style="height: 40px;">
+                DJT TECHNOLOGY
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="career.html">Careers</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="apply-page-section" style="padding: 120px 0 80px;">
+        <div class="container">
+            <div class="apply-container" style="max-width: 800px; margin: 0 auto; background: white; padding: 4rem; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.05);">
+                <a href="career.html" style="text-decoration: none; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+                    <i class="fas fa-arrow-left"></i> Back to Careers
+                </a>
+                
+                <div class="apply-header" style="margin-bottom: 3rem; border-bottom: 1px solid #eee; padding-bottom: 2rem;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Apply for <span id="display-job-title" style="color: var(--primary);">Position</span></h1>
+                    <p style="color: #666; font-size: 1.1rem;">Complete the form below to submit your application for this remote position.</p>
+                </div>
+
+                <form id="dedicatedApplyForm">
+                    <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.8rem; font-weight: 600;">Full Name *</label>
+                            <input type="text" placeholder="John Doe" required style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9;">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.8rem; font-weight: 600;">Email Address *</label>
+                            <input type="email" placeholder="john@example.com" required style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9;">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.8rem; font-weight: 600;">Phone Number *</label>
+                            <input type="tel" placeholder="+91 98765 43210" required style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9;">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.8rem; font-weight: 600;">LinkedIn Profile URL</label>
+                            <input type="url" placeholder="https://linkedin.com/in/username" style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9;">
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label style="display: block; margin-bottom: 0.8rem; font-weight: 600;">Resume / CV (PDF) *</label>
+                            <div class="file-upload-box" style="border: 2px dashed #ddd; padding: 3rem; text-align: center; border-radius: 12px; cursor: pointer; position: relative;">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+                                <span id="file-name">Click to upload or drag and drop your PDF resume</span>
+                                <input type="file" accept=".pdf" required style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                            </div>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label style="display: block; margin-bottom: 0.8rem; font-weight: 600;">Why are you a good fit for this role?</label>
+                            <textarea rows="6" placeholder="Share your experience and motivation..." style="width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 3rem; width: 100%; padding: 1.2rem; font-size: 1.1rem; justify-content: center;">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" style="background: var(--primary); color: white; padding: 6rem 0 3rem;">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2024 DJT Technology. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Get Job Title from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobTitle = urlParams.get('job');
+        if (jobTitle) {
+            document.getElementById('display-job-title').innerText = jobTitle;
+            document.title = `Apply for ${jobTitle} | DJT Technology`;
+        }
+
+        // File upload text update
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            const fileName = e.target.files[0].name;
+            document.getElementById('file-name').innerText = "Selected: " + fileName;
+        });
+
+        // Form submission simulation
+        document.getElementById('dedicatedApplyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'Submitting... <i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('Thank you! Your application for ' + (jobTitle || 'this position') + ' has been submitted successfully.');
+                window.location.href = 'career.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

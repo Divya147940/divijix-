@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | DJT Technology - Join Our Talent Network</title>
+    <meta name="description" content="Explore career opportunities at DJT Technology. Join our team of innovators and help shape the future of digital transformation.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo.png" alt="DJT Technology Logo" style="height: 40px;">
+                DJT TECHNOLOGY
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#services">Services</a>
+                <a href="career.html" class="active" style="color: var(--primary);">Careers</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="career-hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 class="reveal">Lead the next chapter</h1>
+            <p class="reveal">Explore a world of opportunities and build the career you've always imagined.</p>
+            <div class="career-search reveal">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search by role, skill, or keyword">
+                    <button class="btn btn-primary">Find Jobs</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="career-categories reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore <span>Opportunities</span></h2>
+                <p>Find the perfect role that matches your skills and passion.</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterJobs('Technology')">
+                    <i class="fas fa-code"></i>
+                    <h3>Technology</h3>
+                    <p>Build cutting-edge solutions using the latest tech stacks.</p>
+                    <div class="learn-more">View Roles <i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="category-card" onclick="filterJobs('Consulting')">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Consulting</h3>
+                    <p>Solve complex business challenges for global clients.</p>
+                    <div class="learn-more">View Roles <i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="category-card" onclick="filterJobs('Digital')">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Digital</h3>
+                    <p>Drive digital transformation and innovation at scale.</p>
+                    <div class="learn-more">View Roles <i class="fas fa-arrow-right"></i></div>
+                </div>
+                <div class="category-card" onclick="filterJobs('Cybersecurity')">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cybersecurity</h3>
+                    <p>Protect the world's most critical digital assets.</p>
+                    <div class="learn-more">View Roles <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jobs-results" class="jobs-results reveal" style="display: none; padding: 6rem 0; background: #fff;">
+        <div class="container">
+            <div class="section-title" style="text-align: left; margin-bottom: 3rem;">
+                <h2 id="selected-category">Open Roles in <span>Technology</span></h2>
+                <p>Showing latest opportunities for your selection.</p>
+            </div>
+            <div id="jobs-list" class="jobs-list-grid">
+                <!-- Jobs will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section class="talent-network reveal">
+        <div class="container">
+            <div class="network-grid">
+                <div class="network-card">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Join Us</h3>
+                    <p>Be part of a team that's redefining the digital landscape.</p>
+                    <button class="btn btn-secondary">Current Openings</button>
+                </div>
+                <div class="network-card">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Get Job Alerts</h3>
+                    <p>Stay updated on new roles that match your profile.</p>
+                    <button class="btn btn-secondary">Subscribe Now</button>
+                </div>
+                <div class="network-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Talent Network</h3>
+                    <p>Join our community even if you're not ready to apply.</p>
+                    <button class="btn btn-secondary">Join Network</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="life-at-djt reveal">
+        <div class="container">
+            <div class="life-content">
+                <div class="life-text">
+                    <h2>Life at <span>DJT Technology</span></h2>
+                    <p>We believe in a culture of continuous learning, diversity, and innovation. Work on projects that matter and grow alongside the best in the industry.</p>
+                    <ul class="life-benefits">
+                        <li><i class="fas fa-check-circle"></i> Flexible Work Environment</li>
+                        <li><i class="fas fa-check-circle"></i> Comprehensive Health Benefits</li>
+                        <li><i class="fas fa-check-circle"></i> Learning & Development Programs</li>
+                        <li><i class="fas fa-check-circle"></i> Global Exposure & Diverse Teams</li>
+                    </ul>
+                    <button class="btn btn-primary">Learn More About Our Culture</button>
+                </div>
+                <div class="life-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=2070" alt="Life at DJT Technology">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo" style="margin-bottom: 1.5rem; color: white; font-weight: 700;">
+                        <img src="assets/logo.png" alt="DJT Technology Logo" style="height: 40px; filter: brightness(0) invert(1);">
+                        DJT TECHNOLOGY
+                    </div>
+                    <p style="color: #ffffff; opacity: 0.9; line-height: 1.6;">Innovate · Integrate · Elevate. Your partner in digital excellence.</p>
+                </div>
+                <div class="footer-social">
+                    <h3 style="color: white; margin-bottom: 1.5rem;">Follow Us</h3>
+                    <div style="display: flex; gap: 1.5rem; font-size: 1.8rem;">
+                        <a href="#" style="color: white; transition: 0.3s;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: white; transition: 0.3s;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DJT Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
